@@ -343,8 +343,13 @@ namespace TD_Find_Lib
 			if (Find.CurrentMap == null)
 				return;
 
-			if (extraOption == 0 && sel == null && selName != SaveLoadXmlConstants.IsNullAttributeName)
+			if (extraOption != 0 || sel != null || selName == SaveLoadXmlConstants.IsNullAttributeName) 
+				return;
+			
+			if(UnityData.IsInMainThread)
 				sel = ResolveRef(null);
+			else
+				LongEventHandler.ExecuteWhenFinished(() => sel = ResolveRef(null));
 		}
 
 		protected override string MakeSaveName() => sel?.GetType().FullName ?? SaveLoadXmlConstants.IsNullAttributeName;
@@ -402,8 +407,13 @@ namespace TD_Find_Lib
 			if (Find.CurrentMap == null)
 				return;
 
-			if (extraOption == 0 && sel == null && selName != SaveLoadXmlConstants.IsNullAttributeName)
+			if (extraOption != 0 || sel != null || selName == SaveLoadXmlConstants.IsNullAttributeName) 
+				return;
+			
+			if(UnityData.IsInMainThread)
 				sel = ResolveRef(null);
+			else
+				LongEventHandler.ExecuteWhenFinished(() => sel = ResolveRef(null));
 		}
 
 		protected override Designator ResolveRef(Map map) => AllOptions().FirstOrDefault(x => x.GetType().FullName == selName);
